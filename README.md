@@ -81,6 +81,28 @@ https://raw.githubusercontent.com/123456qewret/Loon/refs/heads/main/Plugins/Node
 
 例如：`…/loon-sub-sync.js#hostScope=related&fallbackFetch=false&notify=error`。成功提取后，脚本仅在后端本地缓存该来源的 DNS 和 Host 元数据；源配置暂不可用时使用上次记录，首次无缓存则保留可用节点。上游明确下发空 DNS/Host 配置时清除旧规则。原订阅自身下载失败且 Sub-Store 未生成节点时，应使用 Sub-Store 自带的下载缓存；脚本不会恢复已删除的节点。
 
+## Sub-Store：生成带机场 DNS 和 hosts 的 Mihomo 配置
+
+[`Scripts/substore-mihomo-dns.js`](Scripts/substore-mihomo-dns.js) 在你的基础 Mihomo YAML 上整合各机场的 DNS 策略、`hosts` 和 Fake-IP 排除项。节点、`proxy-providers`、策略组和规则取自基础模板，不从机场输入导入节点。已有的组合订阅仍可独立向 Gist 提供节点列表。
+
+1. 在 Sub-Store「文件」中新建或编辑**普通远程文件**。在文件的链接框中**每行填写一个机场原始完整配置 URL**，关闭本地/远程内容合并。输入须包含 `dns.nameserver` 和节点或内联 provider；只有节点列表的链接不够。
+2. 在该文件添加 **脚本操作 → 链接**，将原来内嵌的旧脚本替换为下面的地址：
+
+   ```text
+   https://raw.githubusercontent.com/123456qewret/Loon/main/Scripts/substore-mihomo-dns.js
+   ```
+
+3. 在这条脚本操作的 **展开参数** 中填写两行。直接填原值，前端会处理 URL 编码：
+
+   | Key | Value 示例 | 含义 |
+   | --- | --- | --- |
+   | `name` | `["来源A","来源B"]` | 与各行 URL 一一对应的来源名，顺序相同、不可重复。只有一个来源时可直接填 `来源A`。 |
+   | `file` | `我的基础模板` | Sub-Store 中单独保存的本地或远程模板文件名；也可直接填 `https://example.com/base.yaml`。 |
+
+   从旧版迁移时，把原 `BASE_YAML` 中的 YAML 正文存为基础模板即可。模板必须包含 `dns.nameserver`；不要引用当前输出文件或上次生成的成品。按文件名读取时使用模板的原始正文，不执行模板自己的脚本操作。
+
+4. 预览这个**输出文件**，检查 `dns.nameserver-policy`、`hosts` 和模板原有的 `proxy-providers`。如果 Gist 需要完整配置，同步来源选这个**文件**；只同步节点列表的现有组合无需改动。脚本不再生成 Loon 复制片段或发送通知。
+
 ## 致谢
 
 - 华住会脚本原作者 [@wf021325](https://github.com/wf021325)
