@@ -3,3 +3,4 @@
 *.p12
 *.mobileconfig
 *.zip
+.tmp/
