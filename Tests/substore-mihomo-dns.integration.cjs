@@ -22,6 +22,7 @@ async function main() {
     ['/script.js', script], ['/base?x=1&y=2', template],
     ['/a', JSON.stringify({ dns: { nameserver: ['192.0.2.2'] }, hosts: { 'a.example': 'alias.example' }, proxies: [{ server: 'a.example' }] })],
     ['/b', JSON.stringify({ dns: { nameserver: ['192.0.2.3'] }, proxies: [{ server: 'b.example' }] })],
+    ['/c', JSON.stringify({ dns: { nameserver: ['192.0.2.4'] }, proxies: [{ server: 'c.example' }] })],
   ]);
   const upstream = http.createServer((req, res) => {
     if (!bodies.has(req.url)) res.writeHead(404);
@@ -56,6 +57,7 @@ async function main() {
       await delay(100);
     }
     await create({ name: '本地 模板', source: 'local', content: template });
+    await create({ name: 'config', type: 'mihomoConfig', sourceType: 'local', content: template });
     await create({ name: 'remote-base', source: 'remote', url: base + '/base?x=1&y=2' });
     const names = '["来源 A","来源 B"]';
     let reference;
@@ -75,7 +77,16 @@ async function main() {
     const single = await run('one', '来源 A', '本地 模板', ['/a']);
     assert.ok(single.ok);
     assert.doesNotMatch(await single.text(), /b\.example/);
+    const urls = ['/a', '/b', '/c'];
+    const csv = await run('from-config', 'A, B,C', 'config', urls);
+    const content = await csv.text();
+    assert.ok(csv.ok, content);
+    assert.match(content, /c\.example:\s*- 192\.0\.2\.4/);
+    const legacy = await run('from-array', '["A","B","C"]', '本地 模板', urls);
+    assert.ok(legacy.ok);
+    assert.equal(content, await legacy.text());
     for (const [id, name, file] of [['count', 'A', 'remote-base'], ['duplicate', '["A","A"]', 'remote-base'],
+      ['empty-name', 'A,', 'config'], ['repeated-name', 'A, A', 'config'],
       ['self', names, 'self'], ['missing', names, 'no-such-file'], ['unavailable', names, base + '/not-found']]) {
       const res = await run(id, name, file);
       assert.equal(res.ok, false, id + ' 应停止生成');

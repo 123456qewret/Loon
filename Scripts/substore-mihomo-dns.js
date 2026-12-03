@@ -1,5 +1,5 @@
 // v6.8 · Sub-Store 普通远程文件 → 脚本操作 → 链接。
-// name 按输入 URL 顺序标识来源；file 为独立的模板文件名或 HTTP(S) 地址。
+// name 用英文逗号分隔，顺序与输入 URL 一致；file 为模板文件名或 HTTP(S) 地址。
 // 仅整合 DNS、hosts 与 Fake-IP 排除项，不从来源导入节点。
 async function operator(input) {
   const args = typeof $arguments === 'object' && $arguments || {};
@@ -31,12 +31,12 @@ async function operator(input) {
     if (text.startsWith('[')) {
       try { names = JSON.parse(text); } catch (_) { fail('name 应为来源名或 JSON 字符串数组。'); }
     } else {
-      names = [text];
+      names = text.split(',');
     }
   }
   if (!Array.isArray(names) || !names.length || names.some(name =>
     typeof name !== 'string' || !name.trim() || /[\r\n]/.test(name)
-  )) fail('name 应为非空来源名或非空 JSON 字符串数组，不支持换行。');
+  )) fail('name 请用英文逗号分隔来源名，不得含空项或换行。');
   const sourceNames = names.map(name => name.trim());
   if (new Set(sourceNames).size !== sourceNames.length) fail('name 中的来源名不能重复。');
   if (input.$files.length !== sourceNames.length) {

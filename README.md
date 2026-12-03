@@ -96,10 +96,10 @@ https://raw.githubusercontent.com/123456qewret/Loon/refs/heads/main/Plugins/Node
 
    | Key | Value 示例 | 含义 |
    | --- | --- | --- |
-   | `name` | `["来源A","来源B"]` | 与各行 URL 一一对应的来源名，顺序相同、不可重复。只有一个来源时可直接填 `来源A`。 |
-   | `file` | `我的基础模板` | Sub-Store 中单独保存的本地或远程模板文件名；也可直接填 `https://example.com/base.yaml`。 |
+   | `name` | `来源A,来源B,来源C` | 按 URL 行序用英文逗号分隔，不加引号。逗号两侧可有空格；来源名不能留空或重复。原有 JSON 数组写法仍可用。 |
+   | `file` | `config` | Sub-Store 中单独保存的本地或远程模板文件名；也可直接填 `https://example.com/base.yaml`。 |
 
-   从旧版迁移时，把原 `BASE_YAML` 中的 YAML 正文存为基础模板即可。模板必须包含 `dns.nameserver`；不要引用当前输出文件或上次生成的成品。按文件名读取时使用模板的原始正文，不执行模板自己的脚本操作。
+   例如，新建名为 `config` 的「Mihomo 配置」，来源选本地，正文保存包含 `dns.nameserver` 的完整 YAML，不启用仅提取节点。上面挂脚本的普通远程文件另取名字。按文件名读取时使用模板的原始正文，不执行模板自己的脚本操作。
 
 4. 预览这个**输出文件**，检查 `dns.nameserver-policy`、`hosts` 和模板原有的 `proxy-providers`。如果 Gist 需要完整配置，同步来源选这个**文件**；只同步节点列表的现有组合无需改动。脚本不再生成 Loon 复制片段或发送通知。
 
