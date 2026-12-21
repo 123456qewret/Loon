@@ -115,6 +115,12 @@ https://raw.githubusercontent.com/123456qewret/Loon/refs/heads/main/Plugins/EcoH
 
 4. 预览这个**输出文件**，检查 `dns.nameserver-policy`、`hosts` 和模板原有的 `proxy-providers`。如果 Gist 需要完整配置，同步来源选这个**文件**；只同步节点列表的现有组合无需改动。脚本不再生成 Loon 复制片段或发送通知。
 
+## 许可证
+
+本仓库中由 123456qewret 原创或有权再许可的内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。该许可证不向 Anthropic, PBC 及第 2 条所列的其他排除方授予任何权利。
+
+第三方代码、插件和外部引用资源的权利归各自权利人所有，使用时请遵守各自的授权条款。
+
 ## 致谢
 
 - 华住会脚本原作者 [@wf021325](https://github.com/wf021325)
