@@ -1,0 +1,21 @@
+#!name=科沃斯 HOME 精简 1.0
+#!desc=适配 ECOVACS HOME 中国大陆版 3.17.2，隐藏商城 Tab 并过滤新人权益、服务页广告、服务指南推荐流和商城 Banner。服务指南可能保留空白占位。
+#!loon_version=3.5.1(983)
+#!homepage=https://github.com/123456qewret/Loon
+
+[Argument]
+Mall = switch,true,type=boolean,tag=隐藏商城 Tab
+Newbie = switch,true,type=boolean,tag=移除新人权益
+Service = switch,true,type=boolean,tag=移除服务页广告
+Tips = switch,true,type=boolean,tag=隐藏服务指南推荐流
+Banner = switch,true,type=boolean,tag=移除商城 Banner
+
+[Script]
+response if ${url} ~= /^https:\/\/gl-cn-api\.ecovacs\.cn\/[^?]+\/common\/getBottomNavigateInfoList(?:\?|$)/ then script("https://raw.githubusercontent.com/123456qewret/Loon/main/Scripts/EcoHome/EcoHomeMall.js") with enable=${Mall}, requires_body=true, tag="科沃斯 · 隐藏商城"
+response if ${url} ~= /^https:\/\/gl-cn-api\.ecovacs\.cn\/[^?]+\/newbieBenefits\/list(?:\?|$)/ then script("https://raw.githubusercontent.com/123456qewret/Loon/main/Scripts/EcoHome/EcoHomeNewbie.js") with enable=${Newbie}, requires_body=true, tag="科沃斯 · 新人权益"
+response if ${url} ~= /^https:\/\/gl-cn-api\.ecovacs\.cn\/[^?]+\/service\/activityList(?:\?|$)/ then script("https://raw.githubusercontent.com/123456qewret/Loon/main/Scripts/EcoHome/EcoHomeService.js") with enable=${Service}, requires_body=true, tag="科沃斯 · 服务广告"
+response if ${url} ~= /^https:\/\/gl-cn-api\.ecovacs\.cn\/[^?]+\/tips\/(?:groupList|tipsList)(?:\?|$)/ then script("https://raw.githubusercontent.com/123456qewret/Loon/main/Scripts/EcoHome/EcoHomeTips.js") with enable=${Tips}, requires_body=true, tag="科沃斯 · 服务指南"
+response if ${url} ~= /^https:\/\/gl-cn-api\.ecovacs\.cn\/[^?]+\/mall2\/index\/get(?:TopBannerList|MarketingBannerList)(?:\?|$)/ then script("https://raw.githubusercontent.com/123456qewret/Loon/main/Scripts/EcoHome/EcoHomeBanner.js") with enable=${Banner}, requires_body=true, tag="科沃斯 · 商城广告"
+
+[MITM]
+hostname = gl-cn-api.ecovacs.cn

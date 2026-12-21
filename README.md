@@ -9,6 +9,8 @@ Loon.lcf                  主配置
 Loon.lpx                  自用插件合集（Abema 1080P / 京东注销会员 / Emby VIP）
 Plugins/Huazhuhui.lpx     华住会：获取 Token + 每日自动签到
 Plugins/Nodeseek.lpx      NodeSeek：获取 Token + 每日自动签到
+Plugins/EcoHome.lpx       科沃斯 HOME 精简 1.0
+Scripts/EcoHome/          科沃斯 HOME 插件脚本
 Tasks/hzh.js              华住会签到脚本
 ```
 
@@ -20,6 +22,7 @@ Tasks/hzh.js              华住会签到脚本
 https://github.com/123456qewret/Loon/raw/main/Loon.lpx
 https://raw.githubusercontent.com/123456qewret/Loon/refs/heads/main/Plugins/Huazhuhui.lpx
 https://raw.githubusercontent.com/123456qewret/Loon/refs/heads/main/Plugins/Nodeseek.lpx
+https://raw.githubusercontent.com/123456qewret/Loon/refs/heads/main/Plugins/EcoHome.lpx
 ```
 
 ## 说明
@@ -27,6 +30,15 @@ https://raw.githubusercontent.com/123456qewret/Loon/refs/heads/main/Plugins/Node
 - 插件使用 Loon **3.5.1 (983)** 起支持的 Script V2 语法，低版本无法加载。
 - `Loon.lcf` 中的节点、订阅、证书等信息已清空，需自行填写后使用。
 - 华住会与 NodeSeek 插件均需先打开对应 App 的签到页面抓取 Token，获取成功后建议关闭插件参数中的「获取 Token」开关。
+
+## 科沃斯 HOME 精简 1.0
+
+适配 ECOVACS HOME 中国大陆版 3.17.2。五项功能默认开启，可在插件参数中单独关闭：隐藏商城 Tab、移除新人权益、移除服务页广告、隐藏服务指南推荐流、移除商城 Banner。服务指南可能保留空白占位。
+
+1. 备份当前 Loon 配置，使用上方订阅地址添加并启用插件，确认五个开关均已加载，并启用 Loon 的脚本与 MitM。
+2. 如果配置中已有对应的「科沃斯-」本地脚本规则，先暂时停用这些规则，避免与订阅插件重复生效。
+3. 彻底退出并重新打开 ECOVACS HOME，检查精简效果。切换开关后可再次冷启动。
+4. 如需回退，停用订阅插件，再恢复之前停用的本地规则。
 
 ## Sub-Store：随 Loon 节点订阅更新 DNS 和 Host Map
 
